@@ -9,9 +9,9 @@ import Foundation
 
 class ApiProvider {
     
-    static func getMovieByTitle(title: String) async -> MovieDetail? {
+    static func getMovieByTitle(imdbID: String) async -> MovieDetail? {
         let apiKey = "99bfcac1"
-        guard let url = URL(string: "\(Constants.OMDB_BASE_URL)/?apikey=\(apiKey)&t=\(title)") else { return nil }
+        guard let url = URL(string: "\(Constants.OMDB_BASE_URL)/?apikey=\(apiKey)&i=\(imdbID)") else { return nil }
 
         var request = URLRequest(url: url)
         request.httpMethod = "GET"

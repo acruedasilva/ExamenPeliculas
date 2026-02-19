@@ -28,7 +28,7 @@ class DetailViewController: UIViewController {
         navigationItem.title = movie.title
         
         Task {
-            movieDetail = await ApiProvider.getMovieByTitle(title: movie.title)
+            movieDetail = await ApiProvider.getMovieByTitle(imdbID: movie.imdbID)
             DispatchQueue.main.async {
                 self.configureView()
             }
